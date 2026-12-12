@@ -8,7 +8,7 @@ Feeds and speeds for nine bits on a Genmitsu 3030-PROVer running a 710 W trim ro
 
 | File | What it is |
 |---|---|
-| `fusion/Genmitsu-3030-PROVer-710W.json` | Fusion tool library: 9 tools, 50 presets (each tool gets a slot/pocket/profile preset and an adaptive preset for every material it covers) |
+| `fusion/Genmitsu-3030-PROVer-710W.json` | Fusion tool library: 9 tools, 74 presets (each tool gets a slot/pocket/profile preset and an adaptive preset for every material it covers) |
 | `vcarve/Genmitsu-3030-PROVer-710W.vtdb` | VCarve tool database: the same 9 tools, with cutting data stored per material |
 | `reference/feeds-and-speeds.md` | Every value in tables, plus a VCarve manual-entry table |
 | `reference/feeds-and-speeds.csv` | The same data for a spreadsheet |
@@ -24,10 +24,10 @@ Feeds and speeds for nine bits on a Genmitsu 3030-PROVer running a 710 W trim ro
 | T3 | 1/16" 2-flute end mill | Carbide | HDPE/UHMW, cast acrylic, G10/FR4 |
 | T4 | 1/8" 2-flute end mill | Carbide | HDPE/UHMW, cast acrylic, G10/FR4 |
 | T5 | 1/4" 2-flute end mill | Carbide | HDPE/UHMW, cast acrylic, G10/FR4 |
-| T6 | 1/16" 4-flute end mill | Carbide | 6061 aluminum, 360 brass, 110 copper |
-| T7 | 1/8" 4-flute end mill | Carbide | 6061 aluminum, 360 brass, 110 copper |
-| T8 | 1/4" 4-flute end mill | Carbide | 6061 aluminum, 360 brass, 110 copper |
-| T9 | OSG 1/4" 2-flute, uncoated carbide | Carbide | 6061 aluminum, 360 brass, 110 copper |
+| T6 | 1/16" 4-flute end mill | Carbide | 6061 aluminum, 360 brass, 110 copper; each dry and with mist coolant |
+| T7 | 1/8" 4-flute end mill | Carbide | 6061 aluminum, 360 brass, 110 copper; each dry and with mist coolant |
+| T8 | 1/4" 4-flute end mill | Carbide | 6061 aluminum, 360 brass, 110 copper; each dry and with mist coolant |
+| T9 | OSG 1/4" 2-flute, uncoated carbide | Carbide | 6061 aluminum, 360 brass, 110 copper; each dry and with mist coolant |
 
 Only T9's dimensions come from a spec sheet (3/4" length of cut, 2-1/2" overall, 1/4" shank, 30° helix, center cutting). The other eight use typical dimensions for their size; `reference/feeds-and-speeds.md` lists them. Measure your bits and correct `TOOLS` in the generator if they differ. Length of cut matters most, because it caps how deep Fusion lets a pass go.
 
@@ -35,7 +35,7 @@ Only T9's dimensions come from a spec sheet (3/4" length of cut, 2-1/2" overall,
 
 1. In the Manufacture workspace, open **Manage → Tool Library**.
 2. Right-click a library folder (Local works) → **Import libraries**, then choose `fusion/Genmitsu-3030-PROVer-710W.json`.
-3. In an operation's **Tool** tab, pick the tool, then pick a preset such as *Aluminum 6061 - Adaptive clearing*. The preset fills in spindle speed, cutting/plunge/ramp feeds, stepdown and stepover.
+3. In an operation's **Tool** tab, pick the tool, then pick a preset such as *Aluminum 6061 (mist coolant) - Adaptive clearing*. The preset fills in spindle speed, cutting/plunge/ramp feeds, stepdown and stepover.
 4. In Adaptive Clearing, check that **Optimal Load** and **Maximum Roughing Stepdown** match the preset (each preset's description lists both). Type them in if Fusion didn't carry them over.
 5. Post with Autodesk's **GRBL** post. GRBL has no tool changer, so post one file per tool.
 
@@ -43,8 +43,8 @@ Only T9's dimensions come from a spec sheet (3/4" length of cut, 2-1/2" overall,
 
 1. Back up your current database first. **File → Open Application Data Folder**, then copy `ToolDatabase\tools.vtdb` somewhere safe.
 2. Open the **Tool Database**, use **Import** and choose `vcarve/Genmitsu-3030-PROVer-710W.vtdb`. The tools arrive in a group called *Genmitsu 3030-PROVer 710W*, with one subgroup each for wood, plastics and metals.
-3. Pick the material in the Tool Database's material list; cutting data is stored per material. With no material picked, each tool uses its slowest material's values (hardwood for the router bits, G10 for the plastic bits, copper for the metal end mills).
-4. The import also brings in eight materials and a machine entry named *Genmitsu 3030-PROVer (710W router)*, and every tool's cutting data is filed under that machine. If the tools show up with no feeds, select that machine in the Tool Database.
+3. Pick the material in the Tool Database's material list; cutting data is stored per material. With no material picked, each tool uses its slowest material's values (hardwood for the router bits, G10 for the plastic bits, dry copper for the metal end mills).
+4. The import also brings in eleven materials (each metal twice: dry and mist coolant) and a machine entry named *Genmitsu 3030-PROVer (710W router)*, and every tool's cutting data is filed under that machine. If the tools show up with no feeds, select that machine in the Tool Database.
 
 Two things to know about this file:
 
@@ -71,10 +71,28 @@ Two things to know about this file:
 ## Metals on a 3030-PROVer
 
 - Use the 4-flute end mills for pockets, profiles and adaptive, but never for full-width slots in aluminum or copper. Four flutes leave little room for chips, and packed chips snap small cutters. Cut slots with the OSG 2-flute.
-- The conventional depths are small on purpose: 0.0125" per pass for the 1/4" tools, 0.008" for the 1/8" and 0.004" for the 1/16" (a little less in copper). Adaptive goes 0.100–0.125" deep with the 1/4" tools because only 8–10% of the cutter is engaged.
-- Aluminum: air blast or WD-40 mist, and climb mill. Brass: cut dry, and wear eye protection, because the chips are sharp needles. Copper is gummy, so brush on cutting fluid or WD-40 and expect burrs.
+- The conventional depths are small on purpose: 0.007–0.015" per pass for the 1/4" tools and 0.002–0.005" for the 1/16", depending on the metal and coolant. Adaptive goes 0.070–0.150" deep with the 1/4" tools because only 8–10% of the cutter is engaged.
+- Climb mill in all three metals. Brass chips are sharp needles, so wear eye protection. Copper leaves burrs whatever you do.
 - Clamp metal down mechanically. Tape and CA glue let go when a cutter grabs.
 - Put the 1/16" end mills in a true 1/8" collet, not a sleeve inside the 1/4" collet. A sleeve adds runout, and runout snaps 1/16" tools sooner than feed does.
+
+## Dry or mist coolant
+
+Every metal comes twice: *(dry)*, meaning an air blast and nothing else, and *(mist coolant)*. Pick the material that matches your setup in VCarve's material list, or the matching preset in Fusion.
+
+- **Aluminum and copper** gain the most from mist, because it stops chips welding to the flutes. Mist passes are about 1.5× as deep as dry, and the 1/4" tools run faster (aluminum 12,000 RPM instead of 10,000; copper 9,000 instead of 8,000). The 1/16" and 1/8" tools keep the same RPM in aluminum: their feed already sits at the ceiling the frame allows, and more RPM would only thin the chip.
+- **Copper dry** is the most conservative set (shallowest passes, and lower RPM on the 1/16" and 1/8" tools). Stop if chips start sticking to the flutes.
+- **Brass** cuts well dry. Dry and mist are identical except the 1/4" tools, which run 11,000 RPM with mist instead of 10,000.
+- **Feed ceilings don't change with coolant.** They come from the frame's stiffness and the router's runout, not from heat.
+- **Dry still needs air.** Without an air blast, recut chips weld to the flutes, and that is what snaps small end mills in aluminum.
+
+Mist with a trim router:
+
+- Put **water-soluble coolant** in the mister. No alcohol, kerosene or WD-40: the router has a brushed motor that sparks, and it pulls cooling air through its body. Aim the mist at the cutter, away from the router's vents.
+- The Fusion presets leave coolant off, so the G-code never sends M7. GRBL builds without mist support (the default) reject M7 with error 20 and stop the job. Turn the mister on by hand before the first cut.
+- Wipe the rails and screws after a wet job and keep the spoilboard dry; mist plus chips makes a grinding paste, and MDF swells when it gets wet.
+
+If you imported the first version of these files (one aluminum, brass and copper material each, no dry/mist split), delete that VCarve group and its *Aluminum 6061*, *Brass 360* and *Copper 110* materials, and remove the old library from Fusion, before importing this one.
 
 ## If a bit turns out to be HSS
 

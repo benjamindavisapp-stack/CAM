@@ -82,7 +82,7 @@ CARBIDE, 2 flutes, dia 0.25 in, shank 0.25 in, LOC 0.75 in, OAL 2.5 in *(typical
 
 ## Non-ferrous metals - carbide end mills (Al, brass, Cu)
 
-Carbide end mills for aluminum, brass and copper: 1/16, 1/8 and 1/4 in 4-flute plus the OSG 1/4 in 2-flute. Use 4-flutes for pockets, profiles and adaptive only: no full-width slots in aluminum or copper.
+Carbide end mills for aluminum, brass and copper: 1/16, 1/8 and 1/4 in 4-flute plus the OSG 1/4 in 2-flute. Each metal has a dry material (air blast only) and a mist-coolant material. Use 4-flutes for pockets, profiles and adaptive only: no full-width slots in aluminum or copper.
 
 ### T6: 1/16" 4FL carbide end mill
 
@@ -90,12 +90,18 @@ CARBIDE, 4 flutes, dia 0.0625 in, shank 0.125 in, LOC 0.1875 in, OAL 1.5 in *(ty
 
 | Material | Strategy | RPM | Feed in/min (mm/min) | Plunge in/min | Ramp in/min | Depth/pass in (mm) | Stepover in (mm, %) | Chip in/tooth | Feed / 1k RPM |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Aluminum 6061 | Pocket / profile | 20,000 | 20 (508) | 5 | 10 | 0.004 (0.1) | 0.01562 (0.4, 25%) | 0.00025 | 1.00 |
-| Aluminum 6061 | Adaptive clearing | 20,000 | 30 (762) | 5 | 10 | 0.031 (0.79) | 0.00625 (0.16, 10%) | 0.00022* | 1.50 |
-| Brass 360 | Pocket / profile | 20,000 | 16 (406) | 4 | 8 | 0.004 (0.1) | 0.01562 (0.4, 25%) | 0.0002 | 0.80 |
-| Brass 360 | Adaptive clearing | 20,000 | 27 (686) | 4 | 8 | 0.031 (0.79) | 0.00625 (0.16, 10%) | 0.0002 | 1.35 |
-| Copper 110 | Pocket / profile | 20,000 | 16 (406) | 4 | 8 | 0.003 (0.08) | 0.01562 (0.4, 25%) | 0.0002 | 0.80 |
-| Copper 110 | Adaptive clearing | 20,000 | 25 (635) | 4 | 8 | 0.025 (0.64) | 0.00625 (0.16, 10%) | 0.00019* | 1.25 |
+| Aluminum 6061 (dry) | Pocket / profile | 20,000 | 20 (508) | 5 | 10 | 0.003 (0.08) | 0.01562 (0.4, 25%) | 0.00025 | 1.00 |
+| Aluminum 6061 (dry) | Adaptive clearing | 20,000 | 30 (762) | 5 | 10 | 0.025 (0.64) | 0.00625 (0.16, 10%) | 0.00022* | 1.50 |
+| Aluminum 6061 (mist coolant) | Pocket / profile | 20,000 | 20 (508) | 5 | 10 | 0.005 (0.13) | 0.01562 (0.4, 25%) | 0.00025 | 1.00 |
+| Aluminum 6061 (mist coolant) | Adaptive clearing | 20,000 | 30 (762) | 5 | 10 | 0.0375 (0.95) | 0.00625 (0.16, 10%) | 0.00022* | 1.50 |
+| Brass 360 (dry) | Pocket / profile | 20,000 | 16 (406) | 4 | 8 | 0.004 (0.1) | 0.01562 (0.4, 25%) | 0.0002 | 0.80 |
+| Brass 360 (dry) | Adaptive clearing | 20,000 | 27 (686) | 4 | 8 | 0.031 (0.79) | 0.00625 (0.16, 10%) | 0.0002 | 1.35 |
+| Brass 360 (mist coolant) | Pocket / profile | 20,000 | 16 (406) | 4 | 8 | 0.004 (0.1) | 0.01562 (0.4, 25%) | 0.0002 | 0.80 |
+| Brass 360 (mist coolant) | Adaptive clearing | 20,000 | 27 (686) | 4 | 8 | 0.031 (0.79) | 0.00625 (0.16, 10%) | 0.0002 | 1.35 |
+| Copper 110 (dry) | Pocket / profile | 16,000 | 13 (330) | 3 | 6.5 | 0.002 (0.05) | 0.01562 (0.4, 25%) | 0.0002 | 0.81 |
+| Copper 110 (dry) | Adaptive clearing | 16,000 | 21 (533) | 3 | 6.5 | 0.0175 (0.44) | 0.00625 (0.16, 10%) | 0.0002 | 1.31 |
+| Copper 110 (mist coolant) | Pocket / profile | 20,000 | 16 (406) | 4 | 8 | 0.003 (0.08) | 0.01562 (0.4, 25%) | 0.0002 | 0.80 |
+| Copper 110 (mist coolant) | Adaptive clearing | 20,000 | 25 (635) | 4 | 8 | 0.025 (0.64) | 0.00625 (0.16, 10%) | 0.00019* | 1.25 |
 
 ### T7: 1/8" 4FL carbide end mill
 
@@ -103,12 +109,18 @@ CARBIDE, 4 flutes, dia 0.125 in, shank 0.125 in, LOC 0.5 in, OAL 1.5 in *(typica
 
 | Material | Strategy | RPM | Feed in/min (mm/min) | Plunge in/min | Ramp in/min | Depth/pass in (mm) | Stepover in (mm, %) | Chip in/tooth | Feed / 1k RPM |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Aluminum 6061 | Pocket / profile | 16,000 | 26 (660) | 6.5 | 13 | 0.008 (0.2) | 0.03125 (0.79, 25%) | 0.00041 | 1.62 |
-| Aluminum 6061 | Adaptive clearing | 16,000 | 40 (1016) | 6.5 | 13 | 0.0625 (1.59) | 0.01 (0.25, 8%) | 0.00034* | 2.50 |
-| Brass 360 | Pocket / profile | 16,000 | 26 (660) | 6.5 | 13 | 0.008 (0.2) | 0.03125 (0.79, 25%) | 0.00041 | 1.62 |
-| Brass 360 | Adaptive clearing | 16,000 | 40 (1016) | 6.5 | 13 | 0.0625 (1.59) | 0.01 (0.25, 8%) | 0.00034* | 2.50 |
-| Copper 110 | Pocket / profile | 14,000 | 20 (508) | 5 | 10 | 0.006 (0.15) | 0.03125 (0.79, 25%) | 0.00036 | 1.43 |
-| Copper 110 | Adaptive clearing | 14,000 | 35 (889) | 5 | 10 | 0.05 (1.27) | 0.01 (0.25, 8%) | 0.00034* | 2.50 |
+| Aluminum 6061 (dry) | Pocket / profile | 16,000 | 26 (660) | 6.5 | 13 | 0.0065 (0.17) | 0.03125 (0.79, 25%) | 0.00041 | 1.62 |
+| Aluminum 6061 (dry) | Adaptive clearing | 16,000 | 40 (1016) | 6.5 | 13 | 0.05 (1.27) | 0.01 (0.25, 8%) | 0.00034* | 2.50 |
+| Aluminum 6061 (mist coolant) | Pocket / profile | 16,000 | 26 (660) | 6.5 | 13 | 0.01 (0.25) | 0.03125 (0.79, 25%) | 0.00041 | 1.62 |
+| Aluminum 6061 (mist coolant) | Adaptive clearing | 16,000 | 40 (1016) | 6.5 | 13 | 0.075 (1.9) | 0.01 (0.25, 8%) | 0.00034* | 2.50 |
+| Brass 360 (dry) | Pocket / profile | 16,000 | 26 (660) | 6.5 | 13 | 0.008 (0.2) | 0.03125 (0.79, 25%) | 0.00041 | 1.62 |
+| Brass 360 (dry) | Adaptive clearing | 16,000 | 40 (1016) | 6.5 | 13 | 0.0625 (1.59) | 0.01 (0.25, 8%) | 0.00034* | 2.50 |
+| Brass 360 (mist coolant) | Pocket / profile | 16,000 | 26 (660) | 6.5 | 13 | 0.008 (0.2) | 0.03125 (0.79, 25%) | 0.00041 | 1.62 |
+| Brass 360 (mist coolant) | Adaptive clearing | 16,000 | 40 (1016) | 6.5 | 13 | 0.0625 (1.59) | 0.01 (0.25, 8%) | 0.00034* | 2.50 |
+| Copper 110 (dry) | Pocket / profile | 12,000 | 17 (432) | 4 | 8.5 | 0.004 (0.1) | 0.03125 (0.79, 25%) | 0.00035 | 1.42 |
+| Copper 110 (dry) | Adaptive clearing | 12,000 | 31 (787) | 4 | 8.5 | 0.035 (0.89) | 0.01 (0.25, 8%) | 0.00035 | 2.58 |
+| Copper 110 (mist coolant) | Pocket / profile | 14,000 | 20 (508) | 5 | 10 | 0.006 (0.15) | 0.03125 (0.79, 25%) | 0.00036 | 1.43 |
+| Copper 110 (mist coolant) | Adaptive clearing | 14,000 | 35 (889) | 5 | 10 | 0.05 (1.27) | 0.01 (0.25, 8%) | 0.00034* | 2.50 |
 
 ### T8: 1/4" 4FL carbide end mill
 
@@ -116,12 +128,18 @@ CARBIDE, 4 flutes, dia 0.25 in, shank 0.25 in, LOC 0.75 in, OAL 2.5 in *(typical
 
 | Material | Strategy | RPM | Feed in/min (mm/min) | Plunge in/min | Ramp in/min | Depth/pass in (mm) | Stepover in (mm, %) | Chip in/tooth | Feed / 1k RPM |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Aluminum 6061 | Pocket / profile | 10,000 | 24 (610) | 6 | 12 | 0.0125 (0.32) | 0.0625 (1.59, 25%) | 0.0006 | 2.40 |
-| Aluminum 6061 | Adaptive clearing | 10,000 | 44 (1118) | 6 | 12 | 0.125 (3.17) | 0.02 (0.51, 8%) | 0.0006 | 4.40 |
-| Brass 360 | Pocket / profile | 10,000 | 24 (610) | 6 | 12 | 0.0125 (0.32) | 0.0625 (1.59, 25%) | 0.0006 | 2.40 |
-| Brass 360 | Adaptive clearing | 10,000 | 44 (1118) | 6 | 12 | 0.125 (3.17) | 0.02 (0.51, 8%) | 0.0006 | 4.40 |
-| Copper 110 | Pocket / profile | 8,000 | 16 (406) | 4 | 8 | 0.01 (0.25) | 0.0625 (1.59, 25%) | 0.0005 | 2.00 |
-| Copper 110 | Adaptive clearing | 8,000 | 29 (737) | 4 | 8 | 0.1 (2.54) | 0.02 (0.51, 8%) | 0.00049 | 3.62 |
+| Aluminum 6061 (dry) | Pocket / profile | 10,000 | 24 (610) | 6 | 12 | 0.01 (0.25) | 0.0625 (1.59, 25%) | 0.0006 | 2.40 |
+| Aluminum 6061 (dry) | Adaptive clearing | 10,000 | 44 (1118) | 6 | 12 | 0.1 (2.54) | 0.02 (0.51, 8%) | 0.0006 | 4.40 |
+| Aluminum 6061 (mist coolant) | Pocket / profile | 12,000 | 29 (737) | 7 | 14 | 0.015 (0.38) | 0.0625 (1.59, 25%) | 0.0006 | 2.42 |
+| Aluminum 6061 (mist coolant) | Adaptive clearing | 12,000 | 45 (1143) | 7 | 14 | 0.15 (3.81) | 0.02 (0.51, 8%) | 0.00051* | 3.75 |
+| Brass 360 (dry) | Pocket / profile | 10,000 | 24 (610) | 6 | 12 | 0.0125 (0.32) | 0.0625 (1.59, 25%) | 0.0006 | 2.40 |
+| Brass 360 (dry) | Adaptive clearing | 10,000 | 44 (1118) | 6 | 12 | 0.125 (3.17) | 0.02 (0.51, 8%) | 0.0006 | 4.40 |
+| Brass 360 (mist coolant) | Pocket / profile | 11,000 | 26 (660) | 6.5 | 13 | 0.0125 (0.32) | 0.0625 (1.59, 25%) | 0.00059 | 2.36 |
+| Brass 360 (mist coolant) | Adaptive clearing | 11,000 | 45 (1143) | 6.5 | 13 | 0.125 (3.17) | 0.02 (0.51, 8%) | 0.00055* | 4.09 |
+| Copper 110 (dry) | Pocket / profile | 8,000 | 16 (406) | 4 | 8 | 0.007 (0.18) | 0.0625 (1.59, 25%) | 0.0005 | 2.00 |
+| Copper 110 (dry) | Adaptive clearing | 8,000 | 29 (737) | 4 | 8 | 0.07 (1.78) | 0.02 (0.51, 8%) | 0.00049 | 3.62 |
+| Copper 110 (mist coolant) | Pocket / profile | 9,000 | 18 (457) | 4.5 | 9 | 0.01 (0.25) | 0.0625 (1.59, 25%) | 0.0005 | 2.00 |
+| Copper 110 (mist coolant) | Adaptive clearing | 9,000 | 33 (838) | 4.5 | 9 | 0.1 (2.54) | 0.02 (0.51, 8%) | 0.0005 | 3.67 |
 
 ### T9: 1/4" 2FL OSG uncoated carbide end mill
 
@@ -129,14 +147,28 @@ CARBIDE, 2 flutes, dia 0.25 in, shank 0.25 in, LOC 0.75 in, OAL 2.5 in. OSG unco
 
 | Material | Strategy | RPM | Feed in/min (mm/min) | Plunge in/min | Ramp in/min | Depth/pass in (mm) | Stepover in (mm, %) | Chip in/tooth | Feed / 1k RPM |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Aluminum 6061 | Slot / pocket / profile | 10,000 | 22 (559) | 5.5 | 11 | 0.0125 (0.32) | 0.1 (2.54, 40%) | 0.0011 | 2.20 |
-| Aluminum 6061 | Adaptive clearing | 10,000 | 37 (940) | 5.5 | 11 | 0.125 (3.17) | 0.025 (0.64, 10%) | 0.00111 | 3.70 |
-| Brass 360 | Slot / pocket / profile | 10,000 | 18 (457) | 4.5 | 9 | 0.0125 (0.32) | 0.1 (2.54, 40%) | 0.0009 | 1.80 |
-| Brass 360 | Adaptive clearing | 10,000 | 30 (762) | 4.5 | 9 | 0.125 (3.17) | 0.025 (0.64, 10%) | 0.0009 | 3.00 |
-| Copper 110 | Slot / pocket / profile | 8,000 | 13 (330) | 3 | 6.5 | 0.01 (0.25) | 0.1 (2.54, 40%) | 0.00081 | 1.62 |
-| Copper 110 | Adaptive clearing | 8,000 | 21 (533) | 3 | 6.5 | 0.1 (2.54) | 0.025 (0.64, 10%) | 0.00079 | 2.62 |
+| Aluminum 6061 (dry) | Slot / pocket / profile | 10,000 | 22 (559) | 5.5 | 11 | 0.01 (0.25) | 0.1 (2.54, 40%) | 0.0011 | 2.20 |
+| Aluminum 6061 (dry) | Adaptive clearing | 10,000 | 37 (940) | 5.5 | 11 | 0.1 (2.54) | 0.025 (0.64, 10%) | 0.00111 | 3.70 |
+| Aluminum 6061 (mist coolant) | Slot / pocket / profile | 12,000 | 26 (660) | 6.5 | 13 | 0.015 (0.38) | 0.1 (2.54, 40%) | 0.00108 | 2.17 |
+| Aluminum 6061 (mist coolant) | Adaptive clearing | 12,000 | 44 (1118) | 6.5 | 13 | 0.15 (3.81) | 0.025 (0.64, 10%) | 0.0011 | 3.67 |
+| Brass 360 (dry) | Slot / pocket / profile | 10,000 | 18 (457) | 4.5 | 9 | 0.0125 (0.32) | 0.1 (2.54, 40%) | 0.0009 | 1.80 |
+| Brass 360 (dry) | Adaptive clearing | 10,000 | 30 (762) | 4.5 | 9 | 0.125 (3.17) | 0.025 (0.64, 10%) | 0.0009 | 3.00 |
+| Brass 360 (mist coolant) | Slot / pocket / profile | 11,000 | 20 (508) | 5 | 10 | 0.0125 (0.32) | 0.1 (2.54, 40%) | 0.00091 | 1.82 |
+| Brass 360 (mist coolant) | Adaptive clearing | 11,000 | 33 (838) | 5 | 10 | 0.125 (3.17) | 0.025 (0.64, 10%) | 0.0009 | 3.00 |
+| Copper 110 (dry) | Slot / pocket / profile | 8,000 | 13 (330) | 3 | 6.5 | 0.007 (0.18) | 0.1 (2.54, 40%) | 0.00081 | 1.62 |
+| Copper 110 (dry) | Adaptive clearing | 8,000 | 21 (533) | 3 | 6.5 | 0.07 (1.78) | 0.025 (0.64, 10%) | 0.00079 | 2.62 |
+| Copper 110 (mist coolant) | Slot / pocket / profile | 9,000 | 14 (356) | 3.5 | 7 | 0.01 (0.25) | 0.1 (2.54, 40%) | 0.00078 | 1.56 |
+| Copper 110 (mist coolant) | Adaptive clearing | 9,000 | 24 (610) | 3.5 | 7 | 0.1 (2.54) | 0.025 (0.64, 10%) | 0.0008 | 2.67 |
 
 \* feed held to the machine or tool ceiling, so the chip is thinner than the target.
+
+## Dry vs mist coolant (metals)
+
+- Feed ceilings are the same dry or wet: they come from the frame's stiffness and the router's runout, not from heat.
+- Aluminum and copper: mist stops chips welding to the flutes, so mist passes are about 1.5x as deep as dry. The 1/4 in tools also turn faster with mist (aluminum 12,000 vs 10,000 RPM, copper 9,000 vs 8,000). The 1/16 and 1/8 in tools keep their RPM in aluminum, because their feed already sits at the ceiling and more RPM would only thin the chip.
+- Copper dry is the most conservative set: shallowest passes, and lower RPM on the 1/16 and 1/8 in tools.
+- Brass: dry and mist are the same except the 1/4 in tools, which run 11,000 RPM with mist instead of 10,000.
+- Fusion presets leave coolant off, so the G-code never sends M7: GRBL builds without mist support (the default) reject M7 with error 20 and stop the job. Switch the mister on by hand.
 
 ## Material notes
 
@@ -145,9 +177,12 @@ CARBIDE, 2 flutes, dia 0.25 in, shank 0.25 in, LOC 0.75 in, OAL 2.5 in. OSG unco
 - **HDPE / UHMW**: Keep chips moving (vacuum or air). Melting means feed too low or RPM too high.
 - **Acrylic (cast PMMA)**: Cast cuts cleaner than extruded. Melting or re-welded chips: raise feed or lower RPM; air blast helps.
 - **G10 / FR4 fiberglass**: Abrasive, hazardous dust: vacuum plus respirator. Carbide only.
-- **Aluminum 6061**: Air blast or WD-40 mist. Climb mill. Ramp in at 2-3 deg, never plunge straight.
-- **Brass 360**: Run dry. Chips are sharp needles: eye protection. Ramp in.
-- **Copper 110**: Gummy: brush on cutting fluid or WD-40, sharp tool, climb mill, ramp in. Expect burrs.
+- **Aluminum 6061 (dry)**: Run an air blast: recut chips weld to the flutes and snap small cutters. Climb mill. Ramp in at 2-3 deg, never plunge straight.
+- **Aluminum 6061 (mist coolant)**: Turn the mist on before the first cut. Climb mill. Ramp in at 2-3 deg, never plunge straight. Mist: water-soluble coolant only, aimed at the cutter and away from the router's vents. No alcohol, kerosene or WD-40 in the mister: the brushed motor sparks.
+- **Brass 360 (dry)**: Brass cuts well dry. Chips are sharp needles: eye protection. Ramp in.
+- **Brass 360 (mist coolant)**: Mist mainly cools the part; only the 1/4 in tools run faster than dry. Chips are sharp needles: eye protection. Mist: water-soluble coolant only, aimed at the cutter and away from the router's vents. No alcohol, kerosene or WD-40 in the mister: the brushed motor sparks.
+- **Copper 110 (dry)**: The hardest case here: sharp tool, air blast, shallow passes, climb mill, ramp in. Stop if chips start sticking to the flutes. Expect burrs.
+- **Copper 110 (mist coolant)**: Turn the mist on before the first cut. Sharp tool, climb mill, ramp in. Expect burrs. Mist: water-soluble coolant only, aimed at the cutter and away from the router's vents. No alcohol, kerosene or WD-40 in the mister: the brushed motor sparks.
 
 ## VCarve manual entry
 
@@ -168,15 +203,27 @@ Use this if the .vtdb import doesn't work in your VCarve version. In the Tool Da
 | 5 | 1/4" 2FL end mill (plastics) | HDPE / UHMW | 0.125 | 0.1 (40%) | 8,000 | 80 | 27 |
 | 5 | 1/4" 2FL end mill (plastics) | Acrylic (cast PMMA) | 0.094 | 0.1 (40%) | 10,000 | 70 | 23 |
 | 5 | 1/4" 2FL end mill (plastics) | G10 / FR4 fiberglass | 0.0625 | 0.1 (40%) | 12,000 | 43 | 14 |
-| 6 | 1/16" 4FL carbide end mill | Aluminum 6061 | 0.004 | 0.01562 (25%) | 20,000 | 20 | 5 |
-| 6 | 1/16" 4FL carbide end mill | Brass 360 | 0.004 | 0.01562 (25%) | 20,000 | 16 | 4 |
-| 6 | 1/16" 4FL carbide end mill | Copper 110 | 0.003 | 0.01562 (25%) | 20,000 | 16 | 4 |
-| 7 | 1/8" 4FL carbide end mill | Aluminum 6061 | 0.008 | 0.03125 (25%) | 16,000 | 26 | 6.5 |
-| 7 | 1/8" 4FL carbide end mill | Brass 360 | 0.008 | 0.03125 (25%) | 16,000 | 26 | 6.5 |
-| 7 | 1/8" 4FL carbide end mill | Copper 110 | 0.006 | 0.03125 (25%) | 14,000 | 20 | 5 |
-| 8 | 1/4" 4FL carbide end mill | Aluminum 6061 | 0.0125 | 0.0625 (25%) | 10,000 | 24 | 6 |
-| 8 | 1/4" 4FL carbide end mill | Brass 360 | 0.0125 | 0.0625 (25%) | 10,000 | 24 | 6 |
-| 8 | 1/4" 4FL carbide end mill | Copper 110 | 0.01 | 0.0625 (25%) | 8,000 | 16 | 4 |
-| 9 | 1/4" 2FL OSG uncoated carbide end mill | Aluminum 6061 | 0.0125 | 0.1 (40%) | 10,000 | 22 | 5.5 |
-| 9 | 1/4" 2FL OSG uncoated carbide end mill | Brass 360 | 0.0125 | 0.1 (40%) | 10,000 | 18 | 4.5 |
-| 9 | 1/4" 2FL OSG uncoated carbide end mill | Copper 110 | 0.01 | 0.1 (40%) | 8,000 | 13 | 3 |
+| 6 | 1/16" 4FL carbide end mill | Aluminum 6061 (dry) | 0.003 | 0.01562 (25%) | 20,000 | 20 | 5 |
+| 6 | 1/16" 4FL carbide end mill | Aluminum 6061 (mist coolant) | 0.005 | 0.01562 (25%) | 20,000 | 20 | 5 |
+| 6 | 1/16" 4FL carbide end mill | Brass 360 (dry) | 0.004 | 0.01562 (25%) | 20,000 | 16 | 4 |
+| 6 | 1/16" 4FL carbide end mill | Brass 360 (mist coolant) | 0.004 | 0.01562 (25%) | 20,000 | 16 | 4 |
+| 6 | 1/16" 4FL carbide end mill | Copper 110 (dry) | 0.002 | 0.01562 (25%) | 16,000 | 13 | 3 |
+| 6 | 1/16" 4FL carbide end mill | Copper 110 (mist coolant) | 0.003 | 0.01562 (25%) | 20,000 | 16 | 4 |
+| 7 | 1/8" 4FL carbide end mill | Aluminum 6061 (dry) | 0.0065 | 0.03125 (25%) | 16,000 | 26 | 6.5 |
+| 7 | 1/8" 4FL carbide end mill | Aluminum 6061 (mist coolant) | 0.01 | 0.03125 (25%) | 16,000 | 26 | 6.5 |
+| 7 | 1/8" 4FL carbide end mill | Brass 360 (dry) | 0.008 | 0.03125 (25%) | 16,000 | 26 | 6.5 |
+| 7 | 1/8" 4FL carbide end mill | Brass 360 (mist coolant) | 0.008 | 0.03125 (25%) | 16,000 | 26 | 6.5 |
+| 7 | 1/8" 4FL carbide end mill | Copper 110 (dry) | 0.004 | 0.03125 (25%) | 12,000 | 17 | 4 |
+| 7 | 1/8" 4FL carbide end mill | Copper 110 (mist coolant) | 0.006 | 0.03125 (25%) | 14,000 | 20 | 5 |
+| 8 | 1/4" 4FL carbide end mill | Aluminum 6061 (dry) | 0.01 | 0.0625 (25%) | 10,000 | 24 | 6 |
+| 8 | 1/4" 4FL carbide end mill | Aluminum 6061 (mist coolant) | 0.015 | 0.0625 (25%) | 12,000 | 29 | 7 |
+| 8 | 1/4" 4FL carbide end mill | Brass 360 (dry) | 0.0125 | 0.0625 (25%) | 10,000 | 24 | 6 |
+| 8 | 1/4" 4FL carbide end mill | Brass 360 (mist coolant) | 0.0125 | 0.0625 (25%) | 11,000 | 26 | 6.5 |
+| 8 | 1/4" 4FL carbide end mill | Copper 110 (dry) | 0.007 | 0.0625 (25%) | 8,000 | 16 | 4 |
+| 8 | 1/4" 4FL carbide end mill | Copper 110 (mist coolant) | 0.01 | 0.0625 (25%) | 9,000 | 18 | 4.5 |
+| 9 | 1/4" 2FL OSG uncoated carbide end mill | Aluminum 6061 (dry) | 0.01 | 0.1 (40%) | 10,000 | 22 | 5.5 |
+| 9 | 1/4" 2FL OSG uncoated carbide end mill | Aluminum 6061 (mist coolant) | 0.015 | 0.1 (40%) | 12,000 | 26 | 6.5 |
+| 9 | 1/4" 2FL OSG uncoated carbide end mill | Brass 360 (dry) | 0.0125 | 0.1 (40%) | 10,000 | 18 | 4.5 |
+| 9 | 1/4" 2FL OSG uncoated carbide end mill | Brass 360 (mist coolant) | 0.0125 | 0.1 (40%) | 11,000 | 20 | 5 |
+| 9 | 1/4" 2FL OSG uncoated carbide end mill | Copper 110 (dry) | 0.007 | 0.1 (40%) | 8,000 | 13 | 3 |
+| 9 | 1/4" 2FL OSG uncoated carbide end mill | Copper 110 (mist coolant) | 0.01 | 0.1 (40%) | 9,000 | 14 | 3.5 |

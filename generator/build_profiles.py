@@ -73,8 +73,9 @@ GROUP_NOTES = {
     "plastic": "2-flute bits for HDPE, G10/FR4 and acrylic. Values assume carbide; "
     "G10 needs carbide.",
     "metal": "Carbide end mills for aluminum, brass and copper: 1/16, 1/8 and 1/4 in "
-    "4-flute plus the OSG 1/4 in 2-flute. Use 4-flutes for pockets, profiles and adaptive "
-    "only: no full-width slots in aluminum or copper.",
+    "4-flute plus the OSG 1/4 in 2-flute. Each metal has a dry material (air blast only) "
+    "and a mist-coolant material. Use 4-flutes for pockets, profiles and adaptive only: "
+    "no full-width slots in aluminum or copper.",
 }
 
 
@@ -127,10 +128,26 @@ MATERIALS = {
     "hdpe": "HDPE / UHMW",
     "acrylic": "Acrylic (cast PMMA)",
     "g10": "G10 / FR4 fiberglass",
-    "aluminum": "Aluminum 6061",
-    "brass": "Brass 360",
-    "copper": "Copper 110",
+    "aluminum_dry": "Aluminum 6061 (dry)",
+    "aluminum_mist": "Aluminum 6061 (mist coolant)",
+    "brass_dry": "Brass 360 (dry)",
+    "brass_mist": "Brass 360 (mist coolant)",
+    "copper_dry": "Copper 110 (dry)",
+    "copper_mist": "Copper 110 (mist coolant)",
 }
+
+
+def base_material(key: str) -> str:
+    """'aluminum_mist' -> 'aluminum'. Chipload bands belong to the metal, not the coolant."""
+    return key.split("_")[0]
+
+
+# Applies to every mist material. A trim router has a brushed motor that sparks and pulls
+# cooling air through its body, so what goes in the mister matters.
+MIST_SAFETY = (
+    "Mist: water-soluble coolant only, aimed at the cutter and away from the router's "
+    "vents. No alcohol, kerosene or WD-40 in the mister: the brushed motor sparks."
+)
 
 MATERIAL_TIPS = {
     "softwood": "Burning means feed too low or RPM too high: raise feed first.",
@@ -139,11 +156,36 @@ MATERIAL_TIPS = {
     "acrylic": "Cast cuts cleaner than extruded. Melting or re-welded chips: raise feed or "
     "lower RPM; air blast helps.",
     "g10": "Abrasive, hazardous dust: vacuum plus respirator. Carbide only.",
-    "aluminum": "Air blast or WD-40 mist. Climb mill. Ramp in at 2-3 deg, never plunge straight.",
-    "brass": "Run dry. Chips are sharp needles: eye protection. Ramp in.",
-    "copper": "Gummy: brush on cutting fluid or WD-40, sharp tool, climb mill, ramp in. "
-    "Expect burrs.",
+    "aluminum_dry": "Run an air blast: recut chips weld to the flutes and snap small cutters. "
+    "Climb mill. Ramp in at 2-3 deg, never plunge straight.",
+    "aluminum_mist": "Turn the mist on before the first cut. Climb mill. Ramp in at 2-3 deg, "
+    "never plunge straight. " + MIST_SAFETY,
+    "brass_dry": "Brass cuts well dry. Chips are sharp needles: eye protection. Ramp in.",
+    "brass_mist": "Mist mainly cools the part; only the 1/4 in tools run faster than dry. "
+    "Chips are sharp needles: eye protection. " + MIST_SAFETY,
+    "copper_dry": "The hardest case here: sharp tool, air blast, shallow passes, climb mill, "
+    "ramp in. Stop if chips start sticking to the flutes. Expect burrs.",
+    "copper_mist": "Turn the mist on before the first cut. Sharp tool, climb mill, ramp in. "
+    "Expect burrs. " + MIST_SAFETY,
 }
+
+# How the dry and mist numbers differ, for the reference tables.
+COOLANT_RULES = [
+    "Feed ceilings are the same dry or wet: they come from the frame's stiffness and the "
+    "router's runout, not from heat.",
+    "Aluminum and copper: mist stops chips welding to the flutes, so mist passes are about "
+    "1.5x as deep as dry. The 1/4 in tools also turn faster with mist (aluminum "
+    "12,000 vs 10,000 RPM, copper 9,000 vs 8,000). The 1/16 and 1/8 in tools keep their "
+    "RPM in aluminum, because their feed already sits at the ceiling and more RPM would "
+    "only thin the chip.",
+    "Copper dry is the most conservative set: shallowest passes, and lower RPM on the "
+    "1/16 and 1/8 in tools.",
+    "Brass: dry and mist are the same except the 1/4 in tools, which run 11,000 RPM with "
+    "mist instead of 10,000.",
+    "Fusion presets leave coolant off, so the G-code never sends M7: GRBL builds without "
+    "mist support (the default) reject M7 with error 20 and stop the job. Switch the "
+    "mister on by hand.",
+]
 
 # Sanity bands for the target chipload (in/tooth) by material and diameter. The build stops
 # if a CUTS entry falls outside them, which catches typos such as 0.03 for 0.003.
@@ -200,20 +242,36 @@ CUTS: dict[tuple[str, str], Cut] = {
     ("pl14", "hdpe"): Cut(8_000, 0.0050, doc=0.125, a_doc=0.25),
     ("pl14", "acrylic"): Cut(10_000, 0.0035, doc=0.094, a_doc=0.1875),
     ("pl14", "g10"): Cut(12_000, 0.0018, doc=0.0625, a_doc=0.125, a_woc=0.10),
-    # Metals, 4-flute carbide
-    ("m116", "aluminum"): Cut(20_000, 0.00025, doc=0.004, a_doc=0.031, a_woc=0.10, a_cap=30),
-    ("m116", "brass"): Cut(20_000, 0.00020, doc=0.004, a_doc=0.031, a_woc=0.10, a_cap=30),
-    ("m116", "copper"): Cut(20_000, 0.00020, doc=0.003, a_doc=0.025, a_woc=0.10, a_cap=25),
-    ("m18", "aluminum"): Cut(16_000, 0.00040, doc=0.008, a_doc=0.0625, a_woc=0.08, a_cap=40),
-    ("m18", "brass"): Cut(16_000, 0.00040, doc=0.008, a_doc=0.0625, a_woc=0.08, a_cap=40),
-    ("m18", "copper"): Cut(14_000, 0.00035, doc=0.006, a_doc=0.050, a_woc=0.08, a_cap=35),
-    ("m14", "aluminum"): Cut(10_000, 0.00060, doc=0.0125, a_doc=0.125, a_woc=0.08, a_cap=45),
-    ("m14", "brass"): Cut(10_000, 0.00060, doc=0.0125, a_doc=0.125, a_woc=0.08, a_cap=45),
-    ("m14", "copper"): Cut(8_000, 0.00050, doc=0.010, a_doc=0.100, a_woc=0.08, a_cap=40),
-    # Metals, OSG 1/4" 2-flute uncoated carbide
-    ("osg14", "aluminum"): Cut(10_000, 0.0011, doc=0.0125, a_doc=0.125, a_woc=0.10, a_cap=45),
-    ("osg14", "brass"): Cut(10_000, 0.0009, doc=0.0125, a_doc=0.125, a_woc=0.10, a_cap=45),
-    ("osg14", "copper"): Cut(8_000, 0.0008, doc=0.010, a_doc=0.100, a_woc=0.10, a_cap=40),
+    # Metals. Dry = air blast only; mist = water-soluble mist coolant. See COOLANT_RULES.
+    # The a_cap ceilings match dry and wet: they're set by the frame and runout.
+    # 1/16" 4-flute carbide
+    ("m116", "aluminum_dry"): Cut(20_000, 0.00025, doc=0.003, a_doc=0.025, a_woc=0.10, a_cap=30),
+    ("m116", "aluminum_mist"): Cut(20_000, 0.00025, doc=0.005, a_doc=0.0375, a_woc=0.10, a_cap=30),
+    ("m116", "brass_dry"): Cut(20_000, 0.00020, doc=0.004, a_doc=0.031, a_woc=0.10, a_cap=30),
+    ("m116", "brass_mist"): Cut(20_000, 0.00020, doc=0.004, a_doc=0.031, a_woc=0.10, a_cap=30),
+    ("m116", "copper_dry"): Cut(16_000, 0.00020, doc=0.002, a_doc=0.0175, a_woc=0.10, a_cap=25),
+    ("m116", "copper_mist"): Cut(20_000, 0.00020, doc=0.003, a_doc=0.025, a_woc=0.10, a_cap=25),
+    # 1/8" 4-flute carbide
+    ("m18", "aluminum_dry"): Cut(16_000, 0.00040, doc=0.0065, a_doc=0.050, a_woc=0.08, a_cap=40),
+    ("m18", "aluminum_mist"): Cut(16_000, 0.00040, doc=0.010, a_doc=0.075, a_woc=0.08, a_cap=40),
+    ("m18", "brass_dry"): Cut(16_000, 0.00040, doc=0.008, a_doc=0.0625, a_woc=0.08, a_cap=40),
+    ("m18", "brass_mist"): Cut(16_000, 0.00040, doc=0.008, a_doc=0.0625, a_woc=0.08, a_cap=40),
+    ("m18", "copper_dry"): Cut(12_000, 0.00035, doc=0.004, a_doc=0.035, a_woc=0.08, a_cap=35),
+    ("m18", "copper_mist"): Cut(14_000, 0.00035, doc=0.006, a_doc=0.050, a_woc=0.08, a_cap=35),
+    # 1/4" 4-flute carbide
+    ("m14", "aluminum_dry"): Cut(10_000, 0.00060, doc=0.010, a_doc=0.100, a_woc=0.08, a_cap=45),
+    ("m14", "aluminum_mist"): Cut(12_000, 0.00060, doc=0.015, a_doc=0.150, a_woc=0.08, a_cap=45),
+    ("m14", "brass_dry"): Cut(10_000, 0.00060, doc=0.0125, a_doc=0.125, a_woc=0.08, a_cap=45),
+    ("m14", "brass_mist"): Cut(11_000, 0.00060, doc=0.0125, a_doc=0.125, a_woc=0.08, a_cap=45),
+    ("m14", "copper_dry"): Cut(8_000, 0.00050, doc=0.007, a_doc=0.070, a_woc=0.08, a_cap=40),
+    ("m14", "copper_mist"): Cut(9_000, 0.00050, doc=0.010, a_doc=0.100, a_woc=0.08, a_cap=40),
+    # OSG 1/4" 2-flute uncoated carbide
+    ("osg14", "aluminum_dry"): Cut(10_000, 0.0011, doc=0.010, a_doc=0.100, a_woc=0.10, a_cap=45),
+    ("osg14", "aluminum_mist"): Cut(12_000, 0.0011, doc=0.015, a_doc=0.150, a_woc=0.10, a_cap=45),
+    ("osg14", "brass_dry"): Cut(10_000, 0.0009, doc=0.0125, a_doc=0.125, a_woc=0.10, a_cap=45),
+    ("osg14", "brass_mist"): Cut(11_000, 0.0009, doc=0.0125, a_doc=0.125, a_woc=0.10, a_cap=45),
+    ("osg14", "copper_dry"): Cut(8_000, 0.0008, doc=0.007, a_doc=0.070, a_woc=0.10, a_cap=40),
+    ("osg14", "copper_mist"): Cut(9_000, 0.0008, doc=0.010, a_doc=0.100, a_woc=0.10, a_cap=40),
 }
 
 
@@ -324,7 +382,7 @@ def validate(rows: list[Row]) -> None:
         where = f"{t.name} / {r.material}"
         if not RPM_MIN <= c.rpm <= RPM_MAX:
             problems.append(f"{where}: rpm {c.rpm} outside {RPM_MIN}-{RPM_MAX}")
-        lo, hi = CHIP_BANDS[r.material][t.dc]
+        lo, hi = CHIP_BANDS[base_material(r.material)][t.dc]
         if not lo <= c.chip <= hi:
             problems.append(f"{where}: chip {c.chip} outside {lo}-{hi}")
         for s in (r.conv, r.adapt):
@@ -697,6 +755,10 @@ def write_markdown(rows: list[Row], path: Path) -> None:
         out.append("")
 
     out += [
+        "## Dry vs mist coolant (metals)",
+        "",
+        *[f"- {rule}" for rule in COOLANT_RULES],
+        "",
         "## Material notes",
         "",
         *[f"- **{MATERIALS[k]}**: {v}" for k, v in MATERIAL_TIPS.items()],
