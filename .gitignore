@@ -1,0 +1,4 @@
+__pycache__/
+*.vtdb-journal
+*.vtdb-wal
+*.vtdb-shm
